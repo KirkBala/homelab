@@ -1,0 +1,18 @@
+services:
+  portal-preview:
+    image: nginx:alpine
+    container_name: homelab-domain-preview
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8091:80"
+    volumes:
+      - ./index.html:/usr/share/nginx/html/index.html:ro
+      - ./signin.html:/usr/share/nginx/html/signin.html:ro
+      - ./guest.html:/usr/share/nginx/html/guest.html:ro
+      - ./portal.css:/usr/share/nginx/html/portal.css:ro
+      - ./guest.css:/usr/share/nginx/html/guest.css:ro
+      - ./guest.js:/usr/share/nginx/html/guest.js:ro
+      - ./api:/usr/share/nginx/html/api:ro
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    mem_limit: 40m
+    cpus: 0.25

@@ -1,0 +1,7 @@
+.env
+*.bak
+*.log
+*.tmp
+status.json
+__pycache__/
+.DS_Store
